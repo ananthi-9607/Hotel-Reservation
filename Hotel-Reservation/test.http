@@ -1,0 +1,27 @@
+
+### Add a new customer
+POST http://localhost:8080/customers
+Content-Type: application/json
+
+{
+    "customerId": 103,
+    "customerName": "Priya",
+    "phone": "9876543210",
+    "email": "priya@gmail.com"
+}
+
+### Delete customer
+DELETE http://localhost:8080/customers/103
+
+#### Add a new room
+POST http://localhost:8080/rooms
+Content-Type: application/json
+
+{
+    "roomId": 104,
+    "roomType": "Dell",
+    "pricePerNight": 200.00,
+    "available": true
+}
+###
+DELETE http://localhost:8080/rooms/101

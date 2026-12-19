@@ -3,7 +3,6 @@ package Hotel.Reservation.Controller;
 
 import Hotel.Reservation.Entity.Customer;
 import Hotel.Reservation.Service.CustomerService;
-
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -20,5 +19,15 @@ public class CustomerController {
     @GetMapping
     public List<Customer> getAllCustomers() {
         return customerService.getAllCustomers();
+    }
+
+    @PostMapping
+    public Customer addCustomer(@RequestBody Customer customer) {
+        return customerService.saveCustomer(customer);
+    }
+    @DeleteMapping("/{id}")
+    public String deleteCustomer(@PathVariable Integer id) {
+    customerService.deleteCustomer(id);
+    return "Customer deleted successfully";
     }
 }

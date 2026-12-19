@@ -19,4 +19,12 @@ public class CustomerService {
     public List<Customer> getAllCustomers() {
         return customerRepository.findAll();
     }
+    public Customer saveCustomer(Customer customer) {
+    return customerRepository.save(customer);
+    }
+    public void deleteCustomer(Integer customerId) {
+    customerRepository.deleteById(customerId);
+    }
+    
 }
+
