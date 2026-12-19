@@ -25,3 +25,18 @@ Content-Type: application/json
 }
 ###
 DELETE http://localhost:8080/rooms/101
+
+###
+POST http://localhost:8080/payments
+Content-Type: application/json
+
+{
+    "paymentId": 301,
+    "customerId": 103,
+    "paymentMethod": "UPI",
+    "amount": 5000,
+    "status": "Success",
+    "paymentDate": "2026-12-19"
+}
+###
+DELETE http://localhost:8080/payments/301
