@@ -25,6 +25,17 @@ public class CustomerService {
     public void deleteCustomer(Integer customerId) {
     customerRepository.deleteById(customerId);
     }
+    public Customer updateCustomer(Integer customerId, Customer updatedCustomer) {
+
+    Customer existingCustomer = customerRepository.findById(customerId)
+            .orElseThrow(() -> new RuntimeException("Customer not found"));
+
+    existingCustomer.setCustomerName(updatedCustomer.getCustomerName());
+    existingCustomer.setPhone(updatedCustomer.getPhone());
+    existingCustomer.setEmail(updatedCustomer.getEmail());
+
+    return customerRepository.save(existingCustomer);
+}
     
 }
 

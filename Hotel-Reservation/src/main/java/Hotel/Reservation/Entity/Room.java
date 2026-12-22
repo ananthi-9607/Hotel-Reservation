@@ -5,11 +5,16 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
+import jakarta.persistence.OneToMany;
+import java.util.List;
+import java.util.ArrayList;
+import Hotel.Reservation.Entity.Bookingdetails;
 
 @Entity
 @Table(name = "rooms")
 public class Room {
-
+    @OneToMany(mappedBy = "room")
+    private List<Bookingdetails> bookings = new ArrayList<>();
     @Id
     @Column(name = "room_id")
     private Integer roomId;

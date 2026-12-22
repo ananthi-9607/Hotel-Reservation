@@ -40,3 +40,15 @@ Content-Type: application/json
 }
 ###
 DELETE http://localhost:8080/payments/301
+
+### UPDATE CUSTOMER
+PUT http://localhost:8080/customers/101
+Content-Type: application/json
+
+{
+    "customerName": "Anand",
+    "phone": "9876543210",
+    "email": "anand@gmail.com"
+}
+###
+GET http://localhost:8080/bookings

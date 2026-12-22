@@ -5,6 +5,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
+
 import java.time.LocalDate;
 
 @Entity
@@ -15,9 +18,9 @@ public class Bookingdetails {
     @Column(name = "booking_id")
     private Integer bookingId;
 
-    @Column(name = "room_id")
-    private Integer roomId;
-
+    @ManyToOne
+     @JoinColumn(name = "room_id")
+       private Room room;
     @Column(name = "booking_date")
     private LocalDate bookingDate;
 
@@ -27,13 +30,13 @@ public class Bookingdetails {
     @Column(name = "check_out")
     private LocalDate checkOut;
 
-    @Column(name = "customer_id")
-    private Integer customerId;
+    @ManyToOne
+    @JoinColumn(name = "customer_id")
+    private Customer customer;
 
     public Bookingdetails() {
     }
 
-    // Getter and Setter for bookingId
     public Integer getBookingId() {
         return bookingId;
     }
@@ -42,16 +45,14 @@ public class Bookingdetails {
         this.bookingId = bookingId;
     }
 
-    // Getter and Setter for roomId
-    public Integer getRoomId() {
-        return roomId;
+    public Room getRoom() {
+        return room;
     }
 
-    public void setRoomId(Integer roomId) {
-        this.roomId = roomId;
+    public void setRoom(Room room) {
+        this.room = room;
     }
 
-    // Getter and Setter for bookingDate
     public LocalDate getBookingDate() {
         return bookingDate;
     }
@@ -60,7 +61,6 @@ public class Bookingdetails {
         this.bookingDate = bookingDate;
     }
 
-    // Getter and Setter for checkIn
     public LocalDate getCheckIn() {
         return checkIn;
     }
@@ -69,7 +69,6 @@ public class Bookingdetails {
         this.checkIn = checkIn;
     }
 
-    // Getter and Setter for checkOut
     public LocalDate getCheckOut() {
         return checkOut;
     }
@@ -78,12 +77,11 @@ public class Bookingdetails {
         this.checkOut = checkOut;
     }
 
-    // Getter and Setter for customerId
-    public Integer getCustomerId() {
-        return customerId;
+    public Customer getCustomer() {
+        return customer;
     }
 
-    public void setCustomerId(Integer customerId) {
-        this.customerId = customerId;
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
     }
 }

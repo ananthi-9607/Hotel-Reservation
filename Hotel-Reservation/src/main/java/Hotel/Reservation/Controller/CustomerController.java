@@ -30,4 +30,11 @@ public class CustomerController {
     customerService.deleteCustomer(id);
     return "Customer deleted successfully";
     }
+    @PutMapping("/{id}")
+        public Customer updateCustomer(
+        @PathVariable Integer id,
+        @RequestBody Customer customer) {
+
+    return customerService.updateCustomer(id, customer);
+}
 }
