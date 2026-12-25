@@ -52,3 +52,16 @@ Content-Type: application/json
 }
 ###
 GET http://localhost:8080/bookings
+
+#### Add a new booking
+POST http://localhost:8080/bookings
+Content-Type: application/json
+
+{
+    "bookingId": 501,
+    "customerId": 103,
+    "roomId": 104,
+    "bookingDate": "2026-12-25",
+    "checkIn": "2026-12-26",
+    "checkOut": "2026-12-28"
+}

@@ -1,6 +1,7 @@
 
 package Hotel.Reservation.Controller;
 
+import Hotel.Reservation.Entity.BookingRequest;
 import Hotel.Reservation.Entity.Bookingdetails;
 import Hotel.Reservation.Service.BookingdetailsService;
 
@@ -24,11 +25,23 @@ public class BookingDetailsController {
     }
 
     // Add a new booking
-    @PostMapping
-    public Bookingdetails addBooking(@RequestBody Bookingdetails bookingDetails) {
-        return bookingDetailsService.saveBooking(bookingDetails);
-    }
+    
+@PostMapping
+public Bookingdetails addBooking(@RequestBody BookingRequest request) {
 
+    Bookingdetails booking = new Bookingdetails();
+
+    booking.setBookingId(request.getBookingId());
+    booking.setBookingDate(request.getBookingDate());
+    booking.setCheckIn(request.getCheckIn());
+    booking.setCheckOut(request.getCheckOut());
+
+    return bookingDetailsService.saveBooking(
+            booking,
+            request.getCustomerId(),
+            request.getRoomId()
+    );
+}
     // Delete a booking
     @DeleteMapping("/{id}")
     public String deleteBooking(@PathVariable Integer id) {
