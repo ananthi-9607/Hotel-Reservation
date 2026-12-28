@@ -65,3 +65,40 @@ Content-Type: application/json
     "checkIn": "2026-12-26",
     "checkOut": "2026-12-28"
 }
+###
+POST http://localhost:8080/bookings
+Content-Type: application/json
+
+{
+    "bookingId": 401,
+    "customerId": 103,
+    "roomId": 104,
+    "bookingDate": "2026-12-28",
+    "checkIn": "2027-01-05",
+    "checkOut": "2027-01-08"
+}
+###
+POST http://localhost:8080/bookings
+Content-Type: application/json
+
+{
+    "bookingId": 402,
+    "customerId": 103,
+    "roomId": 104,
+    "bookingDate": "2026-12-28",
+    "checkIn": "2027-01-06",
+    "checkOut": "2027-01-09"
+}
+###
+POST http://localhost:8080/bookings
+Content-Type: application/json
+
+{
+  "bookingId": 506,
+  "customerId": 104,
+  "roomId": 203,
+  "bookingDate": "2026-12-28",
+  "checkIn": "2027-01-07",
+  "checkOut": "2027-01-08"
+}
+
